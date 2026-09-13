@@ -23,7 +23,9 @@ class SessionsMixin:
         self._device_count: int | None = None
         self._devices: dict[str, JellyfinDevice] = {}
         self._new_devices_callbacks: list[collections.abc.Callable[[object], None]] = []
-        self._stale_devices_callbacks: list[collections.abc.Callable[[object], None]] = []
+        self._stale_devices_callbacks: list[
+            collections.abc.Callable[[object], None]
+        ] = []
         self._update_callbacks: list[
             tuple[collections.abc.Callable[[object], None], str]
         ] = []
@@ -87,7 +89,9 @@ class SessionsMixin:
             _LOGGER.critical(traceback.format_exc())
             raise
 
-    def update_check(self, existing: JellyfinDevice, new_session: SessionInfoDto) -> bool:
+    def update_check(
+        self, existing: JellyfinDevice, new_session: SessionInfoDto
+    ) -> bool:
         autolog(">>>")
         old_state = existing.state
         if new_session.NowPlayingItem is not None:
@@ -99,9 +103,7 @@ class SessionsMixin:
             new_state = STATE_IDLE
         if old_state == STATE_PLAYING or new_state == STATE_PLAYING:
             return True
-        if old_state != new_state:
-            return True
-        return False
+        return old_state != new_state
 
     @staticmethod
     def _session_state(session: SessionInfoDto) -> str:
@@ -169,7 +171,9 @@ class SessionsMixin:
     def playing_session_count(self) -> int:
         if self._sessions is None:
             return 0
-        return sum(1 for session in self._sessions if session.NowPlayingItem is not None)
+        return sum(
+            1 for session in self._sessions if session.NowPlayingItem is not None
+        )
 
     @property
     def playing_sessions(self) -> list[dict[str, object]]:
@@ -271,5 +275,7 @@ class SessionsMixin:
     def _do_update_callback(self, msg: object) -> None:
         for callback, device in self._update_callbacks:
             if device == msg:
-                _LOGGER.debug("Update callback %s for device %s by %s", callback, device, msg)
+                _LOGGER.debug(
+                    "Update callback %s for device %s by %s", callback, device, msg
+                )
                 self._event_loop.call_soon_threadsafe(callback, msg)

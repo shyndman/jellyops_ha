@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2.0.1
+
+- Upgrade jellyfin-apiclient-python to 1.18.0 for Jellyfin 12 authentication support
+- Use `ApiKey` in direct audio and video stream URLs instead of the disabled legacy `api_key` parameter
+
 ### 2.0.0
 
 - Rename the project, integration, and Home Assistant domain to JellyOps

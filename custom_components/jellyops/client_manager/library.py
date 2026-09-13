@@ -485,14 +485,14 @@ class LibraryMixin:
                 mimetype = "audio/" + selected.Container
                 url = (
                     self.get_server_url()
-                    + "/Audio/%s/stream?static=true&MediaSourceId=%s&api_key=%s"
+                    + "/Audio/%s/stream?static=true&MediaSourceId=%s&ApiKey=%s"
                     % (media_id, selected.Id, self.get_auth_token())
                 )
             else:
                 mimetype = "video/" + selected.Container
                 url = (
                     self.get_server_url()
-                    + "/Videos/%s/stream?static=true&MediaSourceId=%s&api_key=%s"
+                    + "/Videos/%s/stream?static=true&MediaSourceId=%s&ApiKey=%s"
                     % (media_id, selected.Id, self.get_auth_token())
                 )
         elif selected.SupportsTranscoding:
