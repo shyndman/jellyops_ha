@@ -1,5 +1,10 @@
 ## Changelog
 
+### 2.0.2
+
+- Upgrade jellyfin-apiclient-python to 1.21.0
+- Remove deprecated `CONNECTION_CLASS` config flow attribute (`iot_class` is declared in `manifest.json`)
+
 ### 2.0.1
 
 - Upgrade jellyfin-apiclient-python to 1.18.0 for Jellyfin 12 authentication support

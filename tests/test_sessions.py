@@ -76,7 +76,7 @@ ha_module.helpers = helpers_module
 sys.path.append(str(ROOT))
 
 from custom_components.jellyops.client_manager.sessions import SessionsMixin  # noqa: E402
-from custom_components.jellyops.const import STATE_IDLE, STATE_PAUSED  # noqa: E402
+from custom_components.jellyops.const import STATE_IDLE, STATE_PAUSED, STATE_PLAYING  # noqa: E402
 from custom_components.jellyops.const import DOMAIN  # noqa: E402
 from custom_components.jellyops.models import SessionInfoDto  # noqa: E402
 from custom_components.jellyops.sensor import JellyfinItemCountSensor  # noqa: E402
@@ -138,54 +138,18 @@ def test_connected_sessions_include_active_session_metadata():
     assert manager.connected_session_count == 2
     assert manager.connected_sessions == [
         {
-            "session_id": "session-1",
-            "username": "Scott",
-            "user_id": "user-1",
-            "client": "Jellyfin Web",
-            "device_id": "device-1",
-            "device_name": "Firefox",
-            "is_active": True,
-            "playback_status": STATE_IDLE,
-            "last_activity_date": "2026-04-27T12:00:00.000Z",
-            "last_playback_check_in": "2026-04-27T11:59:00.000Z",
-            "supports_media_control": True,
-            "supports_remote_control": True,
-            "has_custom_device_name": False,
-            "item_id": None,
-            "item_name": None,
-            "item_type": None,
-            "state": None,
-        },
-        {
-            "session_id": "session-3",
             "username": "Casey",
-            "user_id": "user-3",
-            "client": "Jellyfin Web",
-            "device_id": "device-3",
             "device_name": "TV",
-            "is_active": True,
-            "playback_status": STATE_PAUSED,
-            "last_activity_date": "2026-04-27T12:00:00.000Z",
-            "last_playback_check_in": "2026-04-27T11:59:00.000Z",
-            "supports_media_control": True,
-            "supports_remote_control": True,
-            "has_custom_device_name": False,
-            "item_id": "item-1",
             "item_name": "A Movie",
             "item_type": "Movie",
-            "state": {
-                "IsPaused": True,
-                "CanSeek": True,
-                "IsMuted": False,
-                "RepeatMode": "RepeatNone",
-                "PlaybackOrder": "Default",
-                "PositionTicks": 123,
-                "VolumeLevel": None,
-                "AudioStreamIndex": None,
-                "SubtitleStreamIndex": None,
-                "MediaSourceId": None,
-                "PlayMethod": None,
-            },
+            "playback_status": STATE_PAUSED,
+        },
+        {
+            "username": "Scott",
+            "device_name": "Firefox",
+            "item_name": None,
+            "item_type": None,
+            "playback_status": STATE_IDLE,
         },
     ]
 
@@ -212,7 +176,7 @@ def test_playing_sessions_keep_existing_names_and_add_metadata():
     assert manager.playing_sessions[0]["device_name"] == "Living Room"
     assert manager.playing_sessions[0]["item_name"] == "Pilot"
     assert manager.playing_sessions[0]["item_type"] == "Episode"
-    assert manager.playing_sessions[0]["state"]["IsPaused"] is False
+    assert manager.playing_sessions[0]["playback_status"] == STATE_PLAYING
 
 
 def test_episode_session_summary_includes_series_season_and_episode():
@@ -296,7 +260,7 @@ def test_transcoding_sessions_filter_by_play_method():
     manager = _manager_with_sessions([direct, transcoding, idle])
 
     assert manager.transcoding_session_count == 1
-    assert [s["session_id"] for s in manager.transcoding_sessions] == ["s-trans"]
+    assert [s["item_name"] for s in manager.transcoding_sessions] == ["Trans"]
     assert manager.transcoding_sessions[0]["username"] == "Alex"
 
 
